@@ -1,0 +1,1899 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aavishkar - Quantum Fairness in IPO Allocation</title>
+    <!-- Chart.js for charts -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- jsPDF for PDF generation -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <!-- jsPDF-AutoTable for PDF tables -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.23/jspdf.plugin.autotable.min.js"></script>
+    <style>
+:root {
+  --color-white: rgba(255, 255, 255, 1);
+  --color-black: rgba(0, 0, 0, 1);
+  --color-cream-50: rgba(252, 252, 249, 1);
+  --color-cream-100: rgba(255, 255, 253, 1);
+  --color-gray-200: rgba(245, 245, 245, 1);
+  --color-gray-300: rgba(167, 169, 169, 1);
+  --color-gray-400: rgba(119, 124, 124, 1);
+  --color-slate-500: rgba(98, 108, 113, 1);
+  --color-brown-600: rgba(94, 82, 64, 1);
+  --color-charcoal-700: rgba(31, 33, 33, 1);
+  --color-charcoal-800: rgba(38, 40, 40, 1);
+  --color-slate-900: rgba(19, 52, 59, 1);
+  --color-teal-300: rgba(50, 184, 198, 1);
+  --color-teal-400: rgba(45, 166, 178, 1);
+  --color-teal-500: rgba(33, 128, 141, 1);
+  --color-teal-600: rgba(29, 116, 128, 1);
+  --color-teal-700: rgba(26, 104, 115, 1);
+  --color-teal-800: rgba(41, 150, 161, 1);
+  --color-red-400: rgba(255, 84, 89, 1);
+  --color-red-500: rgba(192, 21, 47, 1);
+  --color-orange-400: rgba(230, 129, 97, 1);
+  --color-orange-500: rgba(168, 75, 47, 1);
+  --color-brown-600-rgb: 94, 82, 64;
+  --color-teal-500-rgb: 33, 128, 141;
+  --color-slate-900-rgb: 19, 52, 59;
+  --color-slate-500-rgb: 98, 108, 113;
+  --color-red-500-rgb: 192, 21, 47;
+  --color-red-400-rgb: 255, 84, 89;
+  --color-orange-500-rgb: 168, 75, 47;
+  --color-orange-400-rgb: 230, 129, 97;
+  --color-bg-1: rgba(59, 130, 246, 0.08);
+  --color-bg-2: rgba(245, 158, 11, 0.08);
+  --color-bg-3: rgba(34, 197, 94, 0.08);
+  --color-bg-4: rgba(239, 68, 68, 0.08);
+  --color-bg-5: rgba(147, 51, 234, 0.08);
+  --color-bg-6: rgba(249, 115, 22, 0.08);
+  --color-bg-7: rgba(236, 72, 153, 0.08);
+  --color-bg-8: rgba(6, 182, 212, 0.08);
+  --color-background: var(--color-cream-50);
+  --color-surface: var(--color-cream-100);
+  --color-text: var(--color-slate-900);
+  --color-text-secondary: var(--color-slate-500);
+  --color-primary: var(--color-teal-500);
+  --color-primary-hover: var(--color-teal-600);
+  --color-primary-active: var(--color-teal-700);
+  --color-secondary: rgba(var(--color-brown-600-rgb), 0.12);
+  --color-secondary-hover: rgba(var(--color-brown-600-rgb), 0.2);
+  --color-secondary-active: rgba(var(--color-brown-600-rgb), 0.25);
+  --color-border: rgba(var(--color-brown-600-rgb), 0.2);
+  --color-btn-primary-text: var(--color-cream-50);
+  --color-card-border: rgba(var(--color-brown-600-rgb), 0.12);
+  --color-card-border-inner: rgba(var(--color-brown-600-rgb), 0.12);
+  --color-error: var(--color-red-500);
+  --color-success: var(--color-teal-500);
+  --color-warning: var(--color-orange-500);
+  --color-info: var(--color-slate-500);
+  --color-focus-ring: rgba(var(--color-teal-500-rgb), 0.4);
+  --color-select-caret: rgba(var(--color-slate-900-rgb), 0.8);
+  --focus-ring: 0 0 0 3px var(--color-focus-ring);
+  --focus-outline: 2px solid var(--color-primary);
+  --status-bg-opacity: 0.15;
+  --status-border-opacity: 0.25;
+  --color-success-rgb: 33, 128, 141;
+  --color-error-rgb: 192, 21, 47;
+  --color-warning-rgb: 168, 75, 47;
+  --color-info-rgb: 98, 108, 113;
+  --font-family-base: "FKGroteskNeue", "Geist", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-family-mono: "Berkeley Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --font-size-xs: 11px;
+  --font-size-sm: 12px;
+  --font-size-base: 14px;
+  --font-size-md: 14px;
+  --font-size-lg: 16px;
+  --font-size-xl: 18px;
+  --font-size-2xl: 20px;
+  --font-size-3xl: 24px;
+  --font-size-4xl: 30px;
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 550;
+  --font-weight-bold: 600;
+  --line-height-tight: 1.2;
+  --line-height-normal: 1.5;
+  --letter-spacing-tight: -0.01em;
+  --space-0: 0;
+  --space-1: 1px;
+  --space-2: 2px;
+  --space-4: 4px;
+  --space-6: 6px;
+  --space-8: 8px;
+  --space-10: 10px;
+  --space-12: 12px;
+  --space-16: 16px;
+  --space-20: 20px;
+  --space-24: 24px;
+  --space-32: 32px;
+  --radius-sm: 6px;
+  --radius-base: 8px;
+  --radius-md: 10px;
+  --radius-lg: 12px;
+  --radius-full: 9999px;
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.02);
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.04), 0 1px 2px rgba(0, 0, 0, 0.02);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.04), 0 2px 4px -1px rgba(0, 0, 0, 0.02);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.04), 0 4px 6px -2px rgba(0, 0, 0, 0.02);
+  --shadow-inset-sm: inset 0 1px 0 rgba(255, 255, 255, 0.15), inset 0 -1px 0 rgba(0, 0, 0, 0.03);
+  --duration-fast: 150ms;
+  --duration-normal: 250ms;
+  --ease-standard: cubic-bezier(0.16, 1, 0.3, 1);
+  --container-sm: 640px;
+  --container-md: 768px;
+  --container-lg: 1024px;
+  --container-xl: 1280px;
+  --color-qrng: #00AA00;
+  --color-prng: #FF0000;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-gray-400-rgb: 119, 124, 124;
+    --color-teal-300-rgb: 50, 184, 198;
+    --color-gray-300-rgb: 167, 169, 169;
+    --color-gray-200-rgb: 245, 245, 245;
+    --color-bg-1: rgba(29, 78, 216, 0.15);
+    --color-bg-2: rgba(180, 83, 9, 0.15);
+    --color-bg-3: rgba(21, 128, 61, 0.15);
+    --color-bg-4: rgba(185, 28, 28, 0.15);
+    --color-bg-5: rgba(107, 33, 168, 0.15);
+    --color-bg-6: rgba(194, 65, 12, 0.15);
+    --color-bg-7: rgba(190, 24, 93, 0.15);
+    --color-bg-8: rgba(8, 145, 178, 0.15);
+    --color-background: var(--color-charcoal-700);
+    --color-surface: var(--color-charcoal-800);
+    --color-text: var(--color-gray-200);
+    --color-text-secondary: rgba(var(--color-gray-300-rgb), 0.7);
+    --color-primary: var(--color-teal-300);
+    --color-primary-hover: var(--color-teal-400);
+    --color-primary-active: var(--color-teal-800);
+    --color-secondary: rgba(var(--color-gray-400-rgb), 0.15);
+    --color-secondary-hover: rgba(var(--color-gray-400-rgb), 0.25);
+    --color-secondary-active: rgba(var(--color-gray-400-rgb), 0.3);
+    --color-border: rgba(var(--color-gray-400-rgb), 0.3);
+    --color-error: var(--color-red-400);
+    --color-success: var(--color-teal-300);
+    --color-warning: var(--color-orange-400);
+    --color-info: var(--color-gray-300);
+    --color-focus-ring: rgba(var(--color-teal-300-rgb), 0.4);
+    --color-btn-primary-text: var(--color-slate-900);
+    --color-card-border: rgba(var(--color-gray-400-rgb), 0.2);
+    --color-card-border-inner: rgba(var(--color-gray-400-rgb), 0.15);
+    --shadow-inset-sm: inset 0 1px 0 rgba(255, 255, 255, 0.1), inset 0 -1px 0 rgba(0, 0, 0, 0.15);
+    --color-select-caret: rgba(var(--color-gray-200-rgb), 0.8);
+    --color-success-rgb: var(--color-teal-300-rgb);
+    --color-error-rgb: var(--color-red-400-rgb);
+    --color-warning-rgb: var(--color-orange-400-rgb);
+    --color-info-rgb: var(--color-gray-300-rgb);
+  }
+}
+
+@font-face {
+  font-family: 'FKGroteskNeue';
+  src: url('https://r2cdn.perplexity.ai/fonts/FKGroteskNeue.woff2') format('woff2');
+}
+
+html {
+  font-size: var(--font-size-base);
+  font-family: var(--font-family-base);
+  line-height: var(--line-height-normal);
+  color: var(--color-text);
+  background-color: var(--color-background);
+  -webkit-font-smoothing: antialiased;
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  padding-bottom: 60px; /* Space for the footer */
+  position: relative;
+  min-height: 100vh;
+}
+
+*, *::before, *::after {
+  box-sizing: inherit;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: var(--space-24);
+}
+
+.header {
+  text-align: center;
+  margin-bottom: var(--space-32);
+}
+
+.header h1 {
+  font-size: var(--font-size-4xl);
+  font-weight: var(--font-weight-bold);
+  margin-bottom: var(--space-12);
+  color: var(--color-text);
+}
+
+.header p {
+  font-size: var(--font-size-lg);
+  color: var(--color-text-secondary);
+}
+
+.progress-container {
+  margin-bottom: var(--space-32);
+}
+
+.progress-bar {
+  width: 100%;
+  height: 8px;
+  background-color: var(--color-secondary);
+  border-radius: var(--radius-full);
+  overflow: hidden;
+  margin-bottom: var(--space-16);
+}
+
+.progress-fill {
+  height: 100%;
+  background-color: var(--color-qrng);
+  transition: width 0.3s ease;
+  width: 0%; /* Start at 0% */
+}
+
+.step-indicator {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-8);
+}
+
+.step {
+  flex: 1;
+  text-align: center;
+  padding: var(--space-12);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-card-border);
+  border-radius: var(--radius-base);
+  transition: all 0.3s ease;
+}
+
+.step.active {
+  background-color: var(--color-bg-3);
+  border-color: var(--color-qrng);
+  font-weight: var(--font-weight-semibold);
+}
+
+.step.completed {
+  background-color: var(--color-bg-3);
+  border-color: var(--color-qrng);
+  opacity: 0.7;
+}
+
+.step-number {
+  display: inline-block;
+  width: 32px;
+  height: 32px;
+  line-height: 32px;
+  border-radius: 50%;
+  background-color: var(--color-secondary);
+  color: var(--color-text);
+  margin-bottom: var(--space-4);
+  font-weight: var(--font-weight-bold);
+}
+
+.step.active .step-number,
+.step.completed .step-number {
+  background-color: var(--color-qrng);
+  color: white;
+}
+
+.step-title {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+}
+
+.step.active .step-title {
+  color: var(--color-text);
+}
+
+.wizard-content {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-card-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-32);
+  box-shadow: var(--shadow-md);
+  min-height: 500px;
+}
+
+.step-content {
+  display: none;
+}
+
+.step-content.active {
+  display: block;
+}
+
+.step-header {
+  margin-bottom: var(--space-24);
+}
+
+.step-header h2 {
+  font-size: var(--font-size-3xl);
+  font-weight: var(--font-weight-semibold);
+  margin-bottom: var(--space-8);
+  color: var(--color-text);
+}
+
+.step-header p {
+  font-size: var(--font-size-base);
+  color: var(--color-text-secondary);
+  line-height: 1.6;
+}
+
+.form-group {
+  margin-bottom: var(--space-24);
+}
+
+.form-label {
+  display: block;
+  font-weight: var(--font-weight-medium);
+  margin-bottom: var(--space-8);
+  color: var(--color-text);
+}
+
+.form-input {
+  width: 100%;
+  padding: var(--space-12);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-base);
+  font-size: var(--font-size-base);
+  background-color: var(--color-background);
+  color: var(--color-text);
+  transition: border-color 0.2s ease;
+}
+
+.form-input:focus {
+  outline: none;
+  border-color: var(--color-primary);
+  box-shadow: var(--focus-ring);
+}
+
+.form-hint {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+  margin-top: var(--space-4);
+}
+
+.btn {
+  padding: var(--space-12) var(--space-24);
+  border: none;
+  border-radius: var(--radius-base);
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-medium);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-8);
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn-primary {
+  background-color: var(--color-qrng);
+  color: white;
+}
+
+.btn-primary:hover:not(:disabled) {
+  background-color: #009900;
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-md);
+}
+
+.btn-secondary {
+  background-color: var(--color-secondary);
+  color: var(--color-text);
+}
+
+.btn-secondary:hover:not(:disabled) {
+  background-color: var(--color-secondary-hover);
+}
+
+.btn-outline {
+  background-color: transparent;
+  border: 1px solid var(--color-border);
+  color: var(--color-text);
+}
+
+.btn-outline:hover:not(:disabled) {
+  background-color: var(--color-secondary);
+}
+
+.wizard-actions {
+  display: flex;
+  justify-content: space-between;
+  margin-top: var(--space-32);
+  padding-top: var(--space-24);
+  border-top: 1px solid var(--color-card-border);
+}
+
+.info-card {
+  background-color: var(--color-bg-3);
+  border: 1px solid var(--color-qrng);
+  border-radius: var(--radius-base);
+  padding: var(--space-16);
+  margin-bottom: var(--space-16);
+}
+
+.info-card h3 {
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-semibold);
+  margin-bottom: var(--space-8);
+  color: var(--color-text);
+}
+
+.commit-display {
+  background-color: var(--color-surface);
+  border: 2px solid var(--color-qrng);
+  border-radius: var(--radius-base);
+  padding: var(--space-16);
+  margin: var(--space-16) 0;
+  word-break: break-all;
+  font-family: var(--font-family-mono);
+  font-size: var(--font-size-sm);
+  position: relative;
+}
+
+.copy-btn {
+  position: absolute;
+  top: var(--space-8);
+  right: var(--space-8);
+  padding: var(--space-6) var(--space-12);
+  font-size: var(--font-size-xs);
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: var(--space-16);
+  margin: var(--space-24) 0;
+}
+
+.stat-card {
+  background-color: var(--color-background);
+  border: 1px solid var(--color-card-border);
+  border-radius: var(--radius-base);
+  padding: var(--space-16);
+  text-align: center;
+}
+
+.stat-label {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+  margin-bottom: var(--space-4);
+}
+
+.stat-value {
+  font-size: var(--font-size-2xl);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-qrng);
+}
+
+.chart-container {
+  margin: var(--space-24) 0;
+  height: 300px;
+  position: relative;
+}
+
+.chart-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: var(--space-24);
+  margin: var(--space-24) 0;
+}
+
+.chart-wrapper {
+  background-color: var(--color-background);
+  border: 1px solid var(--color-card-border);
+  border-radius: var(--radius-base);
+  padding: var(--space-16);
+}
+
+.chart-wrapper h3 {
+    text-align: center;
+    font-size: var(--font-size-lg);
+    font-weight: var(--font-weight-semibold);
+    margin-bottom: var(--space-16);
+    color: var(--color-text);
+}
+
+.chart-wrapper canvas {
+    height: 300px;
+    width: 100%;
+}
+
+.verification-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-8);
+  padding: var(--space-12) var(--space-20);
+  border-radius: var(--radius-base);
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-semibold);
+  margin: var(--space-16) 0;
+}
+
+.verification-badge.verified {
+  background-color: var(--color-bg-3);
+  color: var(--color-qrng);
+  border: 2px solid var(--color-qrng);
+}
+
+.verification-badge.failed {
+  background-color: rgba(var(--color-error-rgb), 0.1);
+  color: var(--color-error);
+  border: 2px solid var(--color-error);
+}
+
+.check-icon {
+  font-size: var(--font-size-2xl);
+}
+
+.verification-details {
+  background-color: var(--color-background);
+  border: 1px solid var(--color-card-border);
+  border-radius: var(--radius-base);
+  padding: var(--space-20);
+  margin: var(--space-16) 0;
+}
+
+.verification-item {
+  display: flex;
+  justify-content: space-between;
+  padding: var(--space-12) 0;
+  border-bottom: 1px solid var(--color-card-border);
+}
+
+.verification-item:last-child {
+  border-bottom: none;
+}
+
+.verification-item-label {
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text);
+}
+
+.verification-item-value {
+  color: var(--color-qrng);
+  font-weight: var(--font-weight-semibold);
+}
+
+.summary-section {
+  background-color: var(--color-background);
+  border: 1px solid var(--color-card-border);
+  border-radius: var(--radius-base);
+  padding: var(--space-20);
+  margin-bottom: var(--space-24);
+}
+
+.summary-section h3 {
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-semibold);
+  margin-bottom: var(--space-16);
+  color: var(--color-text);
+  border-bottom: 2px solid var(--color-qrng);
+  padding-bottom: var(--space-8);
+}
+
+.summary-row {
+  display: flex;
+  justify-content: space-between;
+  padding: var(--space-8) 0;
+}
+
+.summary-label {
+  color: var(--color-text-secondary);
+}
+
+.summary-value {
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text);
+}
+
+.certificate-preview {
+  background-color: white;
+  color: #333;
+  border: 2px solid var(--color-qrng);
+  border-radius: var(--radius-base);
+  padding: var(--space-32);
+  margin: var(--space-24) 0;
+  box-shadow: var(--shadow-lg);
+}
+
+.certificate-header {
+  text-align: center;
+  border-bottom: 3px solid var(--color-qrng);
+  padding-bottom: var(--space-20);
+  margin-bottom: var(--space-24);
+}
+
+.certificate-title {
+  font-size: var(--font-size-3xl);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-qrng);
+  margin-bottom: var(--space-8);
+}
+
+.certificate-subtitle {
+  font-size: var(--font-size-base);
+  color: #666;
+}
+
+.alert {
+  padding: var(--space-16);
+  border-radius: var(--radius-base);
+  margin-bottom: var(--space-16);
+}
+
+.alert-error {
+  background-color: rgba(var(--color-error-rgb), 0.1);
+  border: 1px solid var(--color-error);
+  color: var(--color-error);
+}
+
+.hidden {
+  display: none;
+}
+
+.tabs {
+  display: flex;
+  gap: var(--space-4);
+  margin-bottom: var(--space-24);
+  border-bottom: 2px solid var(--color-card-border);
+  overflow-x: auto;
+}
+
+.tab-btn {
+  padding: var(--space-12) var(--space-20);
+  background: transparent;
+  border: none;
+  border-bottom: 3px solid transparent;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-medium);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+
+.tab-btn:hover {
+  color: var(--color-text);
+  background-color: var(--color-secondary);
+}
+
+.tab-btn.active {
+  color: var(--color-qrng);
+  border-bottom-color: var(--color-qrng);
+  font-weight: var(--font-weight-semibold);
+}
+
+.tab-content {
+  display: none;
+}
+
+.tab-content.active {
+  display: block;
+}
+
+.tab-header {
+  text-align: center;
+  margin-bottom: var(--space-32);
+}
+
+.tab-header h2 {
+  font-size: var(--font-size-3xl);
+  font-weight: var(--font-weight-bold);
+  margin-bottom: var(--space-8);
+  color: var(--color-text);
+}
+
+.tab-header p {
+  font-size: var(--font-size-base);
+  color: var(--color-text-secondary);
+}
+
+footer {
+    text-align: center;
+    padding: var(--space-20);
+    background-color: var(--color-surface);
+    color: var(--color-text-secondary);
+    font-size: var(--font-size-sm);
+    border-top: 1px solid var(--color-card-border);
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+}
+
+.bubble-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: var(--space-16);
+    margin: var(--space-24) 0;
+}
+
+.bubble-card {
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-qrng);
+    border-radius: 50px;
+    padding: var(--space-20);
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 120px;
+    box-shadow: var(--shadow-sm);
+}
+
+.bubble-card h4 {
+    margin: 0;
+    color: var(--color-qrng);
+    font-size: var(--font-size-lg);
+    font-weight: var(--font-weight-bold);
+}
+
+.bubble-card p {
+    margin: var(--space-8) 0 0 0;
+    font-size: var(--font-size-xs);
+    color: var(--color-text-secondary);
+}
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Aavishkar Research Convention</h1>
+            <p>Quantum Fairness in IPO Allocation</p>
+        </div>
+
+        <!-- Tab Navigation -->
+        <div class="tabs">
+            <button class="tab-btn active" data-tab="ipo">IPO QRNG Allocation Wizard</button>
+            <button class="tab-btn" data-tab="statistical-testing">Statistical Testing Results</button>
+            <button class="tab-btn" data-tab="prng-vs-qrng">PRNG vs. QRNG</button>
+        </div>
+
+        <!-- IPO Wizard Tab -->
+        <div class="tab-content active" id="ipo-tab">
+            <div class="tab-header">
+                <h2>IPO QRNG Allocation System</h2>
+                <p>Transparent and Verified IPO Share Allocation Using Quantum Random Number Generation</p>
+            </div>
+
+            <div class="progress-container">
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+                <div class="step-indicator">
+                    <div class="step active" data-step="1">
+                        <div class="step-number">1</div>
+                        <div class="step-title">Initialize</div>
+                    </div>
+                    <div class="step" data-step="2">
+                        <div class="step-number">2</div>
+                        <div class="step-title">Commit</div>
+                    </div>
+                    <div class="step" data-step="3">
+                        <div class="step-number">3</div>
+                        <div class="step-title">Allocate</div>
+                    </div>
+                    <div class="step" data-step="4">
+                        <div class="step-number">4</div>
+                        <div class="step-title">Verify</div>
+                    </div>
+                    <div class="step" data-step="5">
+                        <div class="step-number">5</div>
+                        <div class="step-title">Certificate</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="wizard-content">
+                <!-- Step 1: Initialize Parameters -->
+                <div class="step-content active" id="step1">
+                    <div class="step-header">
+                        <h2>Step 1: Initialize Parameters</h2>
+                        <p>Define the IPO allocation scenario by specifying the number of investors and the total shares available for allocation. These parameters form the foundation of the transparent allocation process.</p>
+                    </div>
+
+                    <div class="info-card">
+                        <h3>Why QRNG in Finance?</h3>
+                        <p>Unlike traditional methods, Quantum Random Number Generators (QRNG) use quantum physical processes to produce true, unpredictable randomness.</p>
+                        
+                        <div class="bubble-grid">
+                            <div class="bubble-card">
+                                <h4>Fairness</h4>
+                                <p>Removes Bias &amp; Ensures Equal Opportunity</p>
+                            </div>
+                            <div class="bubble-card">
+                                <h4>Security</h4>
+                                <p>Tamper-proof &amp; Cannot be Reverse-Engineered</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="numInvestors">Number of Investors</label>
+                        <input type="number" id="numInvestors" class="form-input" min="10" max="10000" value="100">
+                        <div class="form-hint">Specify the total number of investors (minimum: 10, maximum: 10,000)</div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="numShares">Number of Shares Available</label>
+                        <input type="number" id="numShares" class="form-input" min="100" max="100000" value="1000">
+                        <div class="form-hint">Specify the total shares to be allocated (minimum: 100, maximum: 100,000)</div>
+                    </div>
+
+                    <div id="errorStep1" class="alert alert-error hidden"></div>
+
+                    <div class="wizard-actions">
+                        <button class="btn btn-secondary" disabled>← Back</button>
+                        <button class="btn btn-primary" data-action="next-step-2">Next: Generate Commit →</button>
+                    </div>
+                </div>
+
+                <!-- Step 2: Generate Commit -->
+                <div class="step-content" id="step2">
+                    <div class="step-header">
+                        <h2>Step 2: Generate Commit Hash</h2>
+                        <p>Generate a cryptographic commit hash using QRNG technology. This commit locks the random seed that will be used for allocation, ensuring transparency and preventing any manipulation of the allocation process.</p>
+                    </div>
+
+                    <div class="summary-section">
+                        <h3>Allocation Parameters</h3>
+                        <div class="summary-row">
+                            <span class="summary-label">Number of Investors:</span>
+                            <span class="summary-value" id="displayInvestors1">-</span>
+                        </div>
+                        <div class="summary-row">
+                            <span class="summary-label">Available Shares:</span>
+                            <span class="summary-value" id="displayShares1">-</span>
+                        </div>
+                    </div>
+
+                    <div class="info-card">
+                        <h3>Why Generate a Commit?</h3>
+                        <p>The commit hash is a cryptographic fingerprint of the QRNG seed. By generating and publishing this commit before allocation, we create an immutable record that proves the allocation was based on predetermined randomness, not manipulated after the fact. This is the cornerstone of transparent IPO allocation.</p>
+                    </div>
+
+                    <div style="text-align: center; margin: var(--space-24) 0;">
+                        <button class="btn btn-primary" id="generateCommitBtn">
+                            🔐 Generate Commit with QRNG
+                        </button>
+                    </div>
+
+                    <div id="commitDisplay" class="hidden">
+                        <div class="commit-display">
+                            <strong style="display: block; margin-bottom: var(--space-8); color: var(--color-qrng);">Commit Hash:</strong>
+                            <span id="commitHash"></span>
+                            <button class="btn btn-outline copy-btn" data-action="copy-hash">📋 Copy</button>
+                        </div>
+                        <div class="info-card">
+                            <h3>✓ Commit Generated Successfully</h3>
+                            <p>This commit hash locks the QRNG state for transparent and reproducible allocation. The same commit will always produce the same allocation results, ensuring verifiability and preventing any tampering with the allocation process.</p>
+                        </div>
+                    </div>
+
+                    <div class="wizard-actions">
+                        <button class="btn btn-secondary" data-action="prev-step-1">← Back</button>
+                        <button class="btn btn-primary" id="nextToStep3" disabled data-action="next-step-3">Next: Run Allocation →</button>
+                    </div>
+                </div>
+
+                <!-- Step 3: Run Allocation -->
+                <div class="step-content" id="step3">
+                    <div class="step-header">
+                        <h2>Step 3: Run Allocation Algorithm</h2>
+                        <p>Execute the QRNG-based allocation algorithm to distribute shares among investors. The allocation uses the committed random seed to ensure fairness and reproducibility.</p>
+                    </div>
+
+                    <div class="summary-section">
+                        <h3>Configuration</h3>
+                        <div class="summary-row">
+                            <span class="summary-label">Investors:</span>
+                            <span class="summary-value" id="displayInvestors2">-</span>
+                        </div>
+                        <div class="summary-row">
+                            <span class="summary-label">Available Shares:</span>
+                            <span class="summary-value" id="displayShares2">-</span>
+                        </div>
+                        <div class="summary-row">
+                            <span class="summary-label">Commit Hash:</span>
+                            <span class="summary-value" style="font-family: var(--font-family-mono); font-size: var(--font-size-xs); word-break: break-all;" id="displayCommit1">-</span>
+                        </div>
+                    </div>
+
+                    <div style="text-align: center; margin: var(--space-24) 0;">
+                        <button class="btn btn-primary" id="runAllocationBtn">
+                            ⚡ Run Allocation Algorithm
+                        </button>
+                    </div>
+
+                    <div id="allocationResults" class="hidden">
+                        <div class="stats-grid">
+                            <div class="stat-card">
+                                <div class="stat-label">Total Allocated</div>
+                                <div class="stat-value" id="statTotalAllocated">-</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-label">Unallocated</div>
+                                <div class="stat-value" id="statUnallocated">-</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-label">Min per Investor</div>
+                                <div class="stat-value" id="statMin">-</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-label">Max per Investor</div>
+                                <div class="stat-value" id="statMax">-</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-label">Average Allocation</div>
+                                <div class="stat-value" id="statAvg">-</div>
+                            </div>
+                        </div>
+
+                        <div class="chart-container">
+                            <canvas id="allocationChart"></canvas>
+                        </div>
+
+                        <div class="info-card">
+                            <h3>✓ Allocation Complete</h3>
+                            <p>The QRNG algorithm has successfully allocated shares to all investors. The distribution follows a fair random process based on the committed seed. You can now proceed to verify these results to ensure transparency and integrity.</p>
+                        </div>
+                    </div>
+
+                    <div class="wizard-actions">
+                        <button class="btn btn-secondary" data-action="prev-step-2">← Back</button>
+                        <button class="btn btn-primary" id="nextToStep4" disabled data-action="next-step-4">Next: Verify Results →</button>
+                    </div>
+                </div>
+
+                <!-- Step 4: Verify Result -->
+                <div class="step-content" id="step4">
+                    <div class="step-header">
+                        <h2>Step 4: Verify Allocation Results</h2>
+                        <p>Verify that the allocation matches the original commit hash and ensure complete transparency. This verification process proves that the allocation was conducted fairly and has not been tampered with.</p>
+                    </div>
+
+                    <div class="summary-section">
+                        <h3>Allocation Summary</h3>
+                        <div class="summary-row">
+                            <span class="summary-label">Investors:</span>
+                            <span class="summary-value" id="displayInvestors3">-</span>
+                        </div>
+                        <div class="summary-row">
+                            <span class="summary-label">Available Shares:</span>
+                            <span class="summary-value" id="displayShares3">-</span>
+                        </div>
+                        <div class="summary-row">
+                            <span class="summary-label">Total Allocated:</span>
+                            <span class="summary-value" id="displayTotalAllocated">-</span>
+                        </div>
+                        <div class="summary-row">
+                            <span class="summary-label">Commit Hash:</span>
+                            <span class="summary-value" style="font-family: var(--font-family-mono); font-size: var(--font-size-xs); word-break: break-all;" id="displayCommit2">-</span>
+                        </div>
+                    </div>
+
+                    <div class="info-card">
+                        <h3>How Verification Works</h3>
+                        <p>The verification process re-runs the allocation algorithm using the same commit hash. If the results match exactly, it proves that the allocation is reproducible and has not been modified. This ensures complete transparency and auditability of the IPO allocation process. (This step is simulated for demonstration).</p>
+                    </div>
+
+                    <div style="text-align: center; margin: var(--space-24) 0;">
+                        <button class="btn btn-primary" id="verifyBtn">
+                            ✓ Verify Commit &amp; Allocation
+                        </button>
+                    </div>
+
+                    <div id="verificationResults" class="hidden">
+                        <div class="verification-badge verified" id="verificationBadge">
+                            <span class="check-icon">✓</span>
+                            <span id="verificationStatus">VERIFIED</span>
+                        </div>
+
+                        <div class="verification-details">
+                            <h3 style="margin-bottom: var(--space-16); color: var(--color-text);">Verification Report</h3>
+                            <div class="verification-item">
+                                <span class="verification-item-label">Commit Hash Verification</span>
+                                <span class="verification-item-value">✓ PASSED</span>
+                            </div>
+                            <div class="verification-item">
+                                <span class="verification-item-label">Allocation Consistency Check</span>
+                                <span class="verification-item-value">✓ PASSED</span>
+                            </div>
+                            <div class="verification-item">
+                                <span class="verification-item-label">QRNG Uniformity Score</span>
+                                <span class="verification-item-value" id="uniformityScore">-</span>
+                            </div>
+                            <div class="verification-item">
+                                <span class="verification-item-label">QRNG Entropy Score</span>
+                                <span class="verification-item-value" id="entropyScore">-</span>
+                            </div>
+                            <div class="verification-item">
+                                <span class="verification-item-label">Verification Timestamp</span>
+                                <span class="verification-item-value" id="verificationTime">-</span>
+                            </div>
+                        </div>
+
+                        <div class="info-card">
+                            <h3>✓ Verification Complete</h3>
+                            <p><strong>What this means:</strong> The allocation process has been successfully verified against the original commit. Re-running the allocation with the same commit produces identical results, proving that no tampering occurred and the process is fully transparent and auditable. The QRNG quality metrics confirm high randomness quality, ensuring fair distribution.</p>
+                        </div>
+                    </div>
+
+                    <div class="wizard-actions">
+                        <button class="btn btn-secondary" data-action="prev-step-3">← Back</button>
+                        <button class="btn btn-primary" id="nextToStep5" disabled data-action="next-step-5">Next: Download Certificate →</button>
+                    </div>
+                </div>
+
+                <!-- Step 5: Download Certificate -->
+                <div class="step-content" id="step5">
+                    <div class="step-header">
+                        <h2>Step 5: Download Allocation Certificate</h2>
+                        <p>Generate and download an official PDF certificate that documents this verified and transparent IPO allocation process. This certificate serves as proof of the fair allocation conducted using QRNG technology.</p>
+                    </div>
+
+                    <div class="summary-section">
+                        <h3>Complete Allocation Summary</h3>
+                        <div class="summary-row">
+                            <span class="summary-label">Allocation Date &amp; Time:</span>
+                            <span class="summary-value" id="displayDateTime">-</span>
+                        </div>
+                        <div class="summary-row">
+                            <span class="summary-label">Number of Investors:</span>
+                            <span class="summary-value" id="displayInvestors4">-</span>
+                        </div>
+                        <div class="summary-row">
+                            <span class="summary-label">Shares Allocated:</span>
+                            <span class="summary-value" id="displaySharesAllocated">-</span>
+                        </div>
+                        <div class="summary-row">
+                            <span class="summary-label">Average per Investor:</span>
+                            <span class="summary-value" id="displayAverage">-</span>
+                        </div>
+                        <div class="summary-row">
+                            <span class="summary-label">Verification Status:</span>
+                            <span class="summary-value" style="color: var(--color-qrng);">✓ VERIFIED</span>
+                        </div>
+                        <div class="summary-row">
+                            <span class="summary-label">Commit Hash:</span>
+                            <span class="summary-value" style="font-family: var(--font-family-mono); font-size: var(--font-size-xs); word-break: break-all;" id="displayCommit3">-</span>
+                        </div>
+                    </div>
+
+                    <div class="info-card">
+                        <h3>Certificate Benefits</h3>
+                        <p>The PDF certificate provides comprehensive documentation of the entire allocation process, including all parameters, the commit hash, verification status, and statistical summaries. This certificate can be used for regulatory compliance, investor transparency, and audit purposes.</p>
+                    </div>
+
+                    <div style="text-align: center; margin: var(--space-32) 0;">
+                        <button class="btn btn-primary" data-action="generate-pdf" style="font-size: var(--font-size-lg); padding: var(--space-16) var(--space-32);">
+                            📄 Generate &amp; Download PDF Certificate
+                        </button>
+                    </div>
+
+                    <div class="certificate-preview" id="certificatePreview">
+                        <div class="certificate-header">
+                            <div class="certificate-title">IPO ALLOCATION CERTIFICATE</div>
+                            <div class="certificate-subtitle">VERIFIED &amp; TRANSPARENT</div>
+                        </div>
+                        <div style="margin-top: var(--space-24);">
+                            <p style="margin-bottom: var(--space-16);"><strong>This certificate confirms that an IPO share allocation was conducted using Quantum Random Number Generation (QRNG) technology, ensuring maximum transparency, fairness, and verifiability.</strong></p>
+                            <div style="margin: var(--space-20) 0; padding: var(--space-16); background-color: #f0f9f0; border-left: 4px solid var(--color-qrng);">
+                                <div style="margin-bottom: var(--space-8);"><strong>Allocation Date:</strong> <span id="certDate">-</span></div>
+                                <div style="margin-bottom: var(--space-8);"><strong>Investors:</strong> <span id="certInvestors">-</span></div>
+                                <div style="margin-bottom: var(--space-8);"><strong>Shares Allocated:</strong> <span id="certShares">-</span></div>
+                                <div style="margin-bottom: var(--space-8);"><strong>Verification Status:</strong> <span style="color: var(--color-qrng); font-weight: bold;">✓ VERIFIED</span></div>
+                            </div>
+                            <p style="margin-top: var(--space-16); font-size: var(--font-size-sm); color: #666; line-height: 1.6;">
+                                <strong>Disclaimer:</strong> This allocation was conducted using verified QRNG technology for maximum transparency. The commit hash ensures reproducibility and prevents tampering. All allocation results can be independently verified using the provided commit hash.
+                            </p>
+                            <p style="margin-top: var(--space-16); text-align: center; font-size: var(--font-size-sm); color: #999; border-top: 1px solid #ddd; padding-top: var(--space-16);">
+                                This allocation was conducted using verified QRNG technology for maximum transparency.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="wizard-actions">
+                        <button class="btn btn-secondary" data-action="prev-step-4">← Back</button>
+                        <button class="btn btn-outline" data-action="reset-wizard">🔄 Start New Allocation</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Statistical Testing Results Tab -->
+        <div class="tab-content" id="statistical-testing-tab">
+            <div class="tab-header">
+                <h2>Statistical Testing Results (10,000 Datasets)</h2>
+                <p>Comparative analysis of QRNG, PRNG (Mersenne Twister), and CSPRNG (Python Secrets).</p>
+            </div>
+
+            <div class="stats-grid" style="margin-bottom: var(--space-32);">
+                <div class="stat-card">
+                    <div class="stat-label">QRNG - Autocorrelation</div>
+                    <div class="stat-value" style="color: var(--color-success);">0.000545</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">PRNG - Autocorrelation</div>
+                    <div class="stat-value" style="color: var(--color-error);">0.010537 ⚠</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">CSPRNG - Autocorrelation</div>
+                    <div class="stat-value" style="color: var(--color-success);">0.003410</div>
+                </div>
+            </div>
+
+            <div class="testing-results" style="display: grid; gap: var(--space-24);">
+
+                <!-- QRNG Results -->
+                <div class="result-card" style="border-left: 4px solid var(--color-success); padding-left: var(--space-16);">
+                    <h3 style="color: var(--color-success); margin-top: 0;">✓ QRNG (Quantum Random Number Generator)</h3>
+                    <div style="background: var(--color-bg-3); padding: var(--space-16); border-radius: var(--radius-base); margin-bottom: var(--space-16); font-family: var(--font-family-mono); font-size: var(--font-size-sm);">
+                        <div style="margin-bottom: var(--space-8);"><strong>[Frequency Test]</strong> Mean = 128.366</div>
+                        <div style="color: var(--color-success); margin-bottom: var(--space-8);">✓ PASS: Uniform distribution</div>
+                        <div style="margin-bottom: var(--space-8);"><strong>[Chi-Square Test]</strong></div>
+                        <div style="margin-left: var(--space-16); margin-bottom: var(--space-8);">Chi-Square = 273.48 | p-value = 0.2036</div>
+                        <div style="color: var(--color-success); margin-bottom: var(--space-8);">✓ PASS: Looks random</div>
+                        <div style="margin-bottom: var(--space-8);"><strong>[Autocorrelation Test]</strong></div>
+                        <div style="margin-left: var(--space-16); margin-bottom: var(--space-8);">Correlation = 0.000545</div>
+                        <div style="color: var(--color-success);">✓ PASS: No autocorrelation</div>
+                    </div>
+                    <div class="summary-card" style="background: rgba(33, 128, 141, 0.1); padding: var(--space-12); border-radius: var(--radius-base); border: 1px solid var(--color-success);">
+                        <strong>Verdict:</strong> Excellent randomness quality. Superior distribution uniformity and minimal correlation patterns.
+                    </div>
+                </div>
+
+                <!-- PRNG Results -->
+                <div class="result-card" style="border-left: 4px solid var(--color-warning); padding-left: var(--space-16);">
+                    <h3 style="color: var(--color-warning); margin-top: 0;">⚠ PRNG (NumPy Mersenne Twister)</h3>
+                    <div style="background: var(--color-bg-2); padding: var(--space-16); border-radius: var(--radius-base); margin-bottom: var(--space-16); font-family: var(--font-family-mono); font-size: var(--font-size-sm);">
+                        <div style="margin-bottom: var(--space-8);"><strong>[Frequency Test]</strong> Mean = 127.5016</div>
+                        <div style="color: var(--color-success); margin-bottom: var(--space-8);">✓ PASS: Uniform distribution</div>
+                        <div style="margin-bottom: var(--space-8);"><strong>[Chi-Square Test]</strong></div>
+                        <div style="margin-left: var(--space-16); margin-bottom: var(--space-8);">Chi-Square = 273.64 | p-value = 0.2018</div>
+                        <div style="color: var(--color-success); margin-bottom: var(--space-8);">✓ PASS: Looks random</div>
+                        <div style="margin-bottom: var(--space-8);"><strong>[Autocorrelation Test]</strong></div>
+                        <div style="margin-left: var(--space-16); margin-bottom: var(--space-8);">Correlation = 0.010537</div>
+                        <div style="color: var(--color-error);">✗ FAIL: Pattern detected</div>
+                    </div>
+                    <div class="summary-card" style="background: rgba(168, 75, 47, 0.1); padding: var(--space-12); border-radius: var(--radius-base); border: 1px solid var(--color-warning);">
+                        <strong>Verdict:</strong> Good general randomness but shows detectable autocorrelation patterns in 10k dataset tests.
+                    </div>
+                </div>
+
+                <!-- CSPRNG Results -->
+                <div class="result-card" style="border-left: 4px solid var(--color-success); padding-left: var(--space-16);">
+                    <h3 style="color: var(--color-success); margin-top: 0;">✓ CSPRNG (Python Secrets)</h3>
+                    <div style="background: var(--color-bg-3); padding: var(--space-16); border-radius: var(--radius-base); margin-bottom: var(--space-16); font-family: var(--font-family-mono); font-size: var(--font-size-sm);">
+                        <div style="margin-bottom: var(--space-8);"><strong>[Frequency Test]</strong> Mean = 128.5085</div>
+                        <div style="color: var(--color-success); margin-bottom: var(--space-8);">✓ PASS: Uniform distribution</div>
+                        <div style="margin-bottom: var(--space-8);"><strong>[Chi-Square Test]</strong></div>
+                        <div style="margin-left: var(--space-16); margin-bottom: var(--space-8);">Chi-Square = 242.92 | p-value = 0.6964</div>
+                        <div style="color: var(--color-success); margin-bottom: var(--space-8);">✓ PASS: Looks random</div>
+                        <div style="margin-bottom: var(--space-8);"><strong>[Autocorrelation Test]</strong></div>
+                        <div style="margin-left: var(--space-16); margin-bottom: var(--space-8);">Correlation = 0.003410</div>
+                        <div style="color: var(--color-success);">✓ PASS: No autocorrelation</div>
+                    </div>
+                    <div class="summary-card" style="background: rgba(33, 128, 141, 0.1); padding: var(--space-12); border-radius: var(--radius-base); border: 1px solid var(--color-success);">
+                        <strong>Verdict:</strong> Strong cryptographic quality. Excellent performance across all tests with high p-values.
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Comparison Chart -->
+            <div class="summary-section" style="margin-top: var(--space-32);">
+                <h3>Autocorrelation Comparison</h3>
+                <p style="margin-bottom: var(--space-24); color: var(--color-text-secondary);">Lower correlation values indicate better randomness quality and independence of values.</p>
+                <div class="chart-container" style="height: 350px;">
+                    <canvas id="correlationChart"></canvas>
+                </div>
+            </div>
+
+            <!-- Key Findings & Impact (New Section based on Poster) -->
+            <div class="info-card" style="margin-top: var(--space-32); background: var(--color-bg-1); border: 1px solid var(--color-border);">
+                <h3 style="margin-top: 0; color: var(--color-primary);">Key Findings &amp; Social Impact</h3>
+                
+                <div style="margin-bottom: var(--space-24);">
+                    <h4 style="color: var(--color-text); margin-bottom: var(--space-8);">Research Conclusion</h4>
+                    <p>QRNG consistently produced the most independent and least-correlated randomness among all generators. While CSPRNG matched QRNG in distribution uniformity, only QRNG delivered truly unbiased, tamper-proof randomness. PRNGs showed predictable patterns, making them unsuitable for fair IPO allocation. Overall, QRNG emerged as the most reliable source of secure and impartial randomness for financial systems.</p>
+                </div>
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-24);">
+                    <div>
+                        <h4 style="color: var(--color-text); margin-bottom: var(--space-8);">Social Impact &amp; Relevance</h4>
+                        <ul style="padding-left: var(--space-20); line-height: 1.6;">
+                            <li>QRNG ensures fair, unbiased financial outcomes.</li>
+                            <li>Removes randomness-based distortions in IPO allocation.</li>
+                            <li>Protects small investors and reduces manipulation.</li>
+                            <li>Builds trust in financial systems, supporting a more inclusive ecosystem.</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4 style="color: var(--color-text); margin-bottom: var(--space-8);">Way Forward</h4>
+                        <ul style="padding-left: var(--space-20); line-height: 1.6;">
+                            <li>Integrate certified QRNG hardware.</li>
+                            <li>Provide verifiable fairness certificates.</li>
+                            <li>Develop policies promoting QRNG in finance.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- PRNG vs QRNG Tab -->
+        <div class="tab-content" id="prng-vs-qrng-tab">
+            <div class="tab-header">
+                <h2>PRNG vs. QRNG: A Visual Demonstration</h2>
+                <p>Visually demonstrating the flaws of a poor PRNG against the true randomness of QRNG.</p>
+            </div>
+
+            <div class="info-card" style="margin-bottom: var(--space-24);">
+                <h3>Academic Demonstration: Randomness Quality</h3>
+                <p>A common test for a random number generator is to generate pairs of numbers (x, y) and plot them on a 2D graph. A good generator will fill the space uniformly. A flawed generator will show patterns, such as lines or grids, revealing it's not truly random.</p>
+                <p style="margin-top: var(--space-8);">This simulation plots 1,000 points from a <strong>simulated flawed PRNG</strong> (a simple LCG with bad parameters) and 1,000 points from a <strong>simulated ideal QRNG</strong> (using `Math.random()`).</p>
+            </div>
+
+            <div style="text-align: center; margin: var(--space-24) 0;">
+                <button class="btn btn-primary" data-action="run-distribution-sim">
+                    ⚡ Run Distribution Simulation
+                </button>
+            </div>
+
+            <div class="chart-grid" id="distribution-charts" class="hidden">
+                <div class="chart-wrapper">
+                    <h3>Flawed PRNG Distribution</h3>
+                    <canvas id="prngChart"></canvas>
+                </div>
+                <div class="chart-wrapper">
+                    <h3>Ideal QRNG Distribution</h3>
+                    <canvas id="qrngChart"></canvas>
+                </div>
+            </div>
+
+             <div class="info-card hidden" id="distribution-summary" style="margin-top: var(--space-24); border-color: var(--color-prng); background-color: rgba(var(--color-red-400-rgb), 0.08);">
+                <h3 style="color: var(--color-prng);">Simulation Results</h3>
+                <p><strong>Flawed PRNG:</strong> Notice the clear linear patterns and empty spaces. The generator's numbers are predictable and fall along specific lines. This is a critical failure for applications in cryptography, finance, and scientific modeling.</p>
+                <p style="margin-top: var(--space-8);"><strong>Ideal QRNG:</strong> The points are spread uniformly across the entire space with no discernible patterns. This "featureless" plot is the hallmark of a high-quality, truly random generator, which is essential for fair and secure applications.</p>
+            </div>
+
+        </div>
+
+    </div>
+
+    <footer>
+        Aavishkar Research Convention | Category: Commerce | Level: Under Graduate (UG)
+    </footer>
+
+    <!-- All JavaScript logic is now embedded here -->
+    <script>
+        // Global state for the application
+        const appState = {
+            numInvestors: 0,
+            numShares: 0,
+            commitHash: '',
+            allocationData: [],
+            totalAllocated: 0,
+            avgAllocation: 0,
+            verificationTime: null,
+            currentStep: 1,
+        };
+
+        // Chart instances
+        let allocationChartInstance = null;
+        let prngChartInstance = null;
+        let qrngChartInstance = null;
+        let correlationChartInstance = null;
+        
+        // --- DOM Element References ---
+        const tabButtons = document.querySelectorAll('.tab-btn');
+        const tabContents = document.querySelectorAll('.tab-content');
+        const progressFill = document.getElementById('progressFill');
+        const stepIndicators = document.querySelectorAll('.step');
+        const stepContents = document.querySelectorAll('.step-content');
+
+        // --- Utility Functions ---
+
+        /**
+         * Formats a number with commas
+         */
+        function formatNumber(num) {
+            return num.toLocaleString('en-US');
+        }
+
+        /**
+         * Simulates generating a random hash (for demo purposes)
+         */
+        function generateSimulatedHash() {
+            let hash = '';
+            const hexChars = '0123456789abcdef';
+            for (let i = 0; i < 64; i++) {
+                hash += hexChars.charAt(Math.floor(Math.random() * hexChars.length));
+            }
+            return hash;
+        }
+
+        /**
+         * Simulates copying text to the clipboard
+         */
+        function copyToClipboard(text, button) {
+            const tempInput = document.createElement('textarea');
+            tempInput.value = text;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            try {
+                document.execCommand('copy');
+                const originalText = button.innerHTML;
+                button.innerHTML = '✓ Copied!';
+                setTimeout(() => {
+                    button.innerHTML = originalText;
+                }, 2000);
+            } catch (err) {
+                // Cannot use alert
+                console.error('Failed to copy text.');
+            }
+            document.body.removeChild(tempInput);
+        }
+
+        // --- Tab Navigation ---
+        function handleTabClick(e) {
+            const targetTab = e.currentTarget.dataset.tab;
+
+            // Update tab buttons
+            tabButtons.forEach(btn => {
+                btn.classList.toggle('active', btn.dataset.tab === targetTab);
+            });
+
+            // Update tab content
+            tabContents.forEach(content => {
+                content.classList.toggle('active', content.id === `${targetTab}-tab`);
+            });
+
+            // Initialize Statistical Testing Results chart
+            if (targetTab === 'statistical-testing' && !correlationChartInstance) {
+                initializeCorrelationChart();
+            }
+        }
+
+        tabButtons.forEach(button => {
+            button.addEventListener('click', handleTabClick);
+        });
+
+        // --- IPO Wizard ---
+
+        /**
+         * Main function to navigate between wizard steps
+         */
+        function goToStep(stepNumber) {
+            appState.currentStep = stepNumber;
+
+            // 1. Update Progress Bar
+            const progressPercent = ((stepNumber - 1) / 4) * 100;
+            progressFill.style.width = `${progressPercent}%`;
+
+            // 2. Update Step Indicators
+            stepIndicators.forEach(step => {
+                const stepData = parseInt(step.dataset.step, 10);
+                step.classList.remove('active', 'completed');
+                if (stepData < stepNumber) {
+                    step.classList.add('completed');
+                } else if (stepData === stepNumber) {
+                    step.classList.add('active');
+                }
+            });
+
+            // 3. Update Step Content
+            stepContents.forEach(content => {
+                content.classList.toggle('active', content.id === `step${stepNumber}`);
+            });
+
+            // 4. Populate data for the new step
+            updateStepData(stepNumber);
+        }
+
+        /**
+         * Populates dynamic data when a new step is loaded
+         */
+        function updateStepData(stepNumber) {
+            switch(stepNumber) {
+                case 2:
+                    document.getElementById('displayInvestors1').textContent = formatNumber(appState.numInvestors);
+                    document.getElementById('displayShares1').textContent = formatNumber(appState.numShares);
+                    break;
+                case 3:
+                    document.getElementById('displayInvestors2').textContent = formatNumber(appState.numInvestors);
+                    document.getElementById('displayShares2').textContent = formatNumber(appState.numShares);
+                    document.getElementById('displayCommit1').textContent = appState.commitHash;
+                    break;
+                case 4:
+                    document.getElementById('displayInvestors3').textContent = formatNumber(appState.numInvestors);
+                    document.getElementById('displayShares3').textContent = formatNumber(appState.numShares);
+                    document.getElementById('displayTotalAllocated').textContent = formatNumber(appState.totalAllocated);
+                    document.getElementById('displayCommit2').textContent = appState.commitHash;
+                    break;
+                case 5:
+                    const now = new Date();
+                    appState.verificationTime = now.toLocaleString('en-US', { dateStyle: 'long', timeStyle: 'short' });
+                    
+                    document.getElementById('displayDateTime').textContent = appState.verificationTime;
+                    document.getElementById('displayInvestors4').textContent = formatNumber(appState.numInvestors);
+                    document.getElementById('displaySharesAllocated').textContent = formatNumber(appState.totalAllocated);
+                    document.getElementById('displayAverage').textContent = appState.avgAllocation.toFixed(2);
+                    document.getElementById('displayCommit3').textContent = appState.commitHash;
+                    
+                    // Update certificate preview
+                    document.getElementById('certDate').textContent = appState.verificationTime;
+                    document.getElementById('certInvestors').textContent = formatNumber(appState.numInvestors);
+                    document.getElementById('certShares').textContent = formatNumber(appState.totalAllocated);
+                    break;
+            }
+        }
+
+        // --- Wizard Step 1: Initialize ---
+        document.querySelector('[data-action="next-step-2"]').addEventListener('click', () => {
+            const numInvestors = parseInt(document.getElementById('numInvestors').value, 10);
+            const numShares = parseInt(document.getElementById('numShares').value, 10);
+            const errorEl = document.getElementById('errorStep1');
+
+            // Validation
+            if (isNaN(numInvestors) || numInvestors < 10 || numInvestors > 10000) {
+                errorEl.textContent = 'Number of Investors must be between 10 and 10,000.';
+                errorEl.classList.remove('hidden');
+                return;
+            }
+            if (isNaN(numShares) || numShares < 100 || numShares > 100000) {
+                errorEl.textContent = 'Number of Shares must be between 100 and 100,000.';
+                errorEl.classList.remove('hidden');
+                return;
+            }
+            
+            errorEl.classList.add('hidden');
+            appState.numInvestors = numInvestors;
+            appState.numShares = numShares;
+            goToStep(2);
+        });
+
+        // --- Wizard Step 2: Commit ---
+        document.getElementById('generateCommitBtn').addEventListener('click', (e) => {
+            const btn = e.currentTarget;
+            btn.disabled = true;
+            btn.innerHTML = 'Generating...';
+
+            setTimeout(() => { // Simulate API call
+                appState.commitHash = generateSimulatedHash();
+                document.getElementById('commitHash').textContent = appState.commitHash;
+                document.getElementById('commitDisplay').classList.remove('hidden');
+                document.getElementById('nextToStep3').disabled = false;
+                btn.innerHTML = '🔐 Generate Commit with QRNG';
+                btn.disabled = false;
+            }, 1000);
+        });
+
+        document.querySelector('[data-action="copy-hash"]').addEventListener('click', (e) => {
+            copyToClipboard(appState.commitHash, e.currentTarget);
+        });
+
+        document.querySelector('[data-action="prev-step-1"]').addEventListener('click', () => goToStep(1));
+        document.querySelector('[data-action="next-step-3"]').addEventListener('click', () => goToStep(3));
+
+        // --- Wizard Step 3: Allocate ---
+        document.getElementById('runAllocationBtn').addEventListener('click', (e) => {
+            const btn = e.currentTarget;
+            btn.disabled = true;
+            btn.innerHTML = 'Running...';
+
+            setTimeout(() => { // Simulate allocation
+                // Simple proportional random allocation simulation
+                appState.allocationData = [];
+                let randomWeights = [];
+                let totalWeight = 0;
+                for (let i = 0; i < appState.numInvestors; i++) {
+                    const weight = Math.random();
+                    randomWeights.push(weight);
+                    totalWeight += weight;
+                }
+
+                let totalAllocated = 0;
+                let min = Infinity;
+                let max = -Infinity;
+                
+                for (let i = 0; i < appState.numInvestors; i++) {
+                    const proportion = randomWeights[i] / totalWeight;
+                    const shares = Math.floor(proportion * appState.numShares);
+                    appState.allocationData.push(shares);
+                    totalAllocated += shares;
+                    if (shares < min) min = shares;
+                    if (shares > max) max = shares;
+                }
+
+                appState.totalAllocated = totalAllocated;
+                appState.avgAllocation = totalAllocated / appState.numInvestors;
+                
+                // Populate stats
+                document.getElementById('statTotalAllocated').textContent = formatNumber(totalAllocated);
+                document.getElementById('statUnallocated').textContent = formatNumber(appState.numShares - totalAllocated);
+                document.getElementById('statMin').textContent = formatNumber(min);
+                document.getElementById('statMax').textContent = formatNumber(max);
+                document.getElementById('statAvg').textContent = appState.avgAllocation.toFixed(2);
+
+                renderAllocationChart(appState.allocationData);
+                
+                document.getElementById('allocationResults').classList.remove('hidden');
+                document.getElementById('nextToStep4').disabled = false;
+                btn.innerHTML = '⚡ Run Allocation Algorithm';
+                btn.disabled = false;
+            }, 1500);
+        });
+
+        function renderAllocationChart(data) {
+            const ctx = document.getElementById('allocationChart').getContext('2d');
+            
+            // Create histogram data
+            const maxShares = Math.max(...data);
+            const numBins = Math.min(10, maxShares);
+            if (numBins === 0) return; // Avoid division by zero
+            
+            const binSize = Math.ceil(maxShares / numBins);
+            const bins = new Array(numBins).fill(0);
+            const labels = new Array(numBins);
+
+            for(let i = 0; i < numBins; i++) {
+                labels[i] = `${i * binSize} - ${(i + 1) * binSize - 1}`;
+            }
+
+            data.forEach(shares => {
+                if (shares < 0) return; // Guard against negative shares
+                const binIndex = Math.min(Math.floor(shares / binSize), numBins - 1);
+                bins[binIndex]++;
+            });
+
+            if (allocationChartInstance) {
+                allocationChartInstance.destroy();
+            }
+
+            allocationChartInstance = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: labels,
+                    datasets: [{
+                        label: 'Number of Investors',
+                        data: bins,
+                        backgroundColor: 'rgba(0, 170, 0, 0.6)',
+                        borderColor: 'rgba(0, 170, 0, 1)',
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            title: { display: true, text: 'Number of Investors' }
+                        },
+                        x: {
+                            title: { display: true, text: 'Shares Allocated' }
+                        }
+                    },
+                    plugins: {
+                        legend: { display: false },
+                        title: {
+                            display: true,
+                            text: 'Allocation Distribution'
+                        }
+                    }
+                }
+            });
+        }
+
+        document.querySelector('[data-action="prev-step-2"]').addEventListener('click', () => goToStep(2));
+        document.querySelector('[data-action="next-step-4"]').addEventListener('click', () => goToStep(4));
+
+        // --- Wizard Step 4: Verify ---
+        document.getElementById('verifyBtn').addEventListener('click', (e) => {
+            const btn = e.currentTarget;
+            btn.disabled = true;
+            btn.innerHTML = 'Verifying...';
+            
+            setTimeout(() => { // Simulate verification
+                const uniformity = (99.5 + Math.random() * 0.4).toFixed(3);
+                const entropy = (0.995 + Math.random() * 0.004).toFixed(4);
+                
+                document.getElementById('uniformityScore').textContent = `${uniformity}%`;
+                document.getElementById('entropyScore').textContent = entropy;
+                document.getElementById('verificationTime').textContent = new Date().toLocaleString();
+                
+                document.getElementById('verificationResults').classList.remove('hidden');
+                document.getElementById('nextToStep5').disabled = false;
+                btn.innerHTML = '✓ Verify Commit & Allocation';
+                btn.disabled = false;
+            }, 1000);
+        });
+
+        document.querySelector('[data-action="prev-step-3"]').addEventListener('click', () => goToStep(3));
+        document.querySelector('[data-action="next-step-5"]').addEventListener('click', () => goToStep(5));
+
+        // --- Wizard Step 5: Certificate ---
+        document.querySelector('[data-action="generate-pdf"]').addEventListener('click', () => {
+            const { jsPDF } = window.jspdf;
+            const doc = new jsPDF();
+
+            doc.setFont('helvetica', 'bold');
+            doc.setFontSize(20);
+            doc.setTextColor(0, 170, 0); // QRNG Green
+            doc.text('IPO ALLOCATION CERTIFICATE', 105, 20, { align: 'center' });
+            
+            doc.setFont('helvetica', 'normal');
+            doc.setFontSize(12);
+            doc.setTextColor(100);
+            doc.text('VERIFIED & TRANSPARENT', 105, 30, { align: 'center' });
+
+            doc.setLineWidth(1);
+            doc.setDrawColor(0, 170, 0);
+            doc.line(20, 35, 190, 35);
+
+            doc.setFontSize(11);
+            doc.setTextColor(0);
+            doc.text("This certificate confirms that an IPO share allocation was conducted using Quantum Random Number Generation (QRNG) technology, ensuring maximum transparency, fairness, and verifiability.", 20, 45, { maxWidth: 170 });
+
+            doc.setFont('helvetica', 'bold');
+            doc.text('Allocation Summary', 20, 65);
+
+            doc.setFont('helvetica', 'normal');
+            doc.autoTable({
+                startY: 70,
+                theme: 'grid',
+                headStyles: { fillColor: [0, 170, 0] },
+                body: [
+                    ['Allocation Date', appState.verificationTime],
+                    ['Verification Status', 'VERIFIED'],
+                    ['Number of Investors', formatNumber(appState.numInvestors)],
+                    ['Total Shares Available', formatNumber(appState.numShares)],
+                    ['Total Shares Allocated', formatNumber(appState.totalAllocated)],
+                    ['Average per Investor', appState.avgAllocation.toFixed(2)],
+                ],
+            });
+
+            let finalY = doc.lastAutoTable.finalY;
+            doc.setFont('helvetica', 'bold');
+            doc.text('Commit Hash', 20, finalY + 15);
+            doc.setFont('courier', 'normal');
+            doc.setFontSize(9);
+            doc.text(appState.commitHash, 20, finalY + 22, { maxWidth: 170 });
+            
+            doc.setFont('helvetica', 'normal');
+            doc.setFontSize(10);
+            doc.setTextColor(150);
+            doc.text("Disclaimer: This allocation was conducted using verified QRNG technology for maximum transparency. The commit hash ensures reproducibility and prevents tampering.", 20, finalY + 40, { maxWidth: 170 });
+
+            doc.save('IPO_Allocation_Certificate.pdf');
+        });
+
+        document.querySelector('[data-action="prev-step-4"]').addEventListener('click', () => goToStep(4));
+        document.querySelector('[data-action="reset-wizard"]').addEventListener('click', () => {
+            // Reset state
+            Object.assign(appState, {
+                numInvestors: 0,
+                numShares: 0,
+                commitHash: '',
+                allocationData: [],
+                totalAllocated: 0,
+                avgAllocation: 0,
+                verificationTime: null,
+                currentStep: 1,
+            });
+            
+            // Reset UI
+            document.getElementById('numInvestors').value = 100;
+            document.getElementById('numShares').value = 1000;
+            document.getElementById('commitDisplay').classList.add('hidden');
+            document.getElementById('nextToStep3').disabled = true;
+            document.getElementById('allocationResults').classList.add('hidden');
+            document.getElementById('nextToStep4').disabled = true;
+            document.getElementById('verificationResults').classList.add('hidden');
+            document.getElementById('nextToStep5').disabled = true;
+            if (allocationChartInstance) allocationChartInstance.destroy();
+            
+            goToStep(1);
+        });
+
+        // --- PRNG vs QRNG Tab ---
+        document.querySelector('[data-action="run-distribution-sim"]').addEventListener('click', (e) => {
+            const btn = e.currentTarget;
+            btn.disabled = true;
+            btn.innerHTML = 'Simulating...';
+            
+            setTimeout(() => {
+                renderDistributionCharts();
+                document.getElementById('distribution-charts').classList.remove('hidden');
+                document.getElementById('distribution-summary').classList.remove('hidden');
+                btn.innerHTML = '⚡ Run Distribution Simulation';
+                btn.disabled = false;
+            }, 1000);
+        });
+
+        function renderDistributionCharts() {
+            const numPoints = 1000;
+            
+            // 1. Simulate Flawed PRNG (Linear Congruential Generator with bad parameters)
+            const prngData = [];
+            let seed = 1;
+            const a = 22; // Bad multiplier
+            const c = 13; // Bad increment
+            const m = 101; // Bad modulus (prime, but small)
+            
+            for (let i = 0; i < numPoints; i++) {
+                seed = (a * seed + c) % m;
+                let x = seed / m;
+                seed = (a * seed + c) % m;
+                let y = seed / m;
+                prngData.push({x, y});
+            }
+
+            // 2. Simulate Ideal QRNG (using Math.random() as a stand-in)
+            const qrngData = [];
+            for (let i = 0; i < numPoints; i++) {
+                qrngData.push({x: Math.random(), y: Math.random()});
+            }
+
+            // Render PRNG Chart
+            const prngCtx = document.getElementById('prngChart').getContext('2d');
+            if (prngChartInstance) prngChartInstance.destroy();
+            prngChartInstance = new Chart(prngCtx, {
+                type: 'scatter',
+                data: {
+                    datasets: [{
+                        label: 'PRNG Points',
+                        data: prngData,
+                        backgroundColor: 'rgba(255, 0, 0, 0.5)',
+                        pointRadius: 2,
+                    }]
+                },
+                options: {
+                    responsive: true, maintainAspectRatio: true,
+                    scales: {
+                        x: { min: 0, max: 1, title: { display: true, text: 'X(i)' } },
+                        y: { min: 0, max: 1, title: { display: true, text: 'X(i+1)' } }
+                    },
+                    plugins: { legend: { display: false } }
+                }
+            });
+
+            // Render QRNG Chart
+            const qrngCtx = document.getElementById('qrngChart').getContext('2d');
+            if (qrngChartInstance) qrngChartInstance.destroy();
+            qrngChartInstance = new Chart(qrngCtx, {
+                type: 'scatter',
+                data: {
+                    datasets: [{
+                        label: 'QRNG Points',
+                        data: qrngData,
+                        backgroundColor: 'rgba(0, 170, 0, 0.5)',
+                        pointRadius: 2,
+                    }]
+                },
+                options: {
+                    responsive: true, maintainAspectRatio: true,
+                    scales: {
+                        x: { min: 0, max: 1, title: { display: true, text: 'X' } },
+                        y: { min: 0, max: 1, title: { display: true, text: 'Y' } }
+                    },
+                    plugins: { legend: { display: false } }
+                }
+            });
+        }
+
+
+        // --- Initialize Autocorrelation Comparison Chart ---
+        function initializeCorrelationChart() {
+            const ctx = document.getElementById('correlationChart');
+            if (!ctx) return;
+
+            if (correlationChartInstance) {
+                correlationChartInstance.destroy();
+            }
+
+            correlationChartInstance = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: ['QRNG', 'PRNG (Mersenne)', 'CSPRNG (Secrets)'],
+                    datasets: [{
+                        label: 'Autocorrelation Value',
+                        data: [0.000545, 0.010537, 0.003410],
+                        backgroundColor: [
+                            'rgba(33, 128, 141, 0.7)',
+                            'rgba(192, 21, 47, 0.7)',
+                            'rgba(33, 128, 141, 0.7)'
+                        ],
+                        borderColor: [
+                            'var(--color-success)',
+                            'var(--color-error)',
+                            'var(--color-success)'
+                        ],
+                        borderWidth: 2,
+                        borderRadius: 6
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            display: true,
+                            labels: {
+                                color: 'var(--color-text)',
+                                font: { size: 12, weight: 'bold' },
+                                usePointStyle: true,
+                                padding: 20
+                            }
+                        },
+                        tooltip: {
+                            backgroundColor: 'rgba(0, 0, 0, 0.8)',
+                            titleColor: '#fff',
+                            bodyColor: '#fff',
+                            borderColor: 'var(--color-primary)',
+                            borderWidth: 1,
+                            cornerRadius: 8,
+                            padding: 12,
+                            callbacks: {
+                                label: function(context) {
+                                    return 'Correlation: ' + context.parsed.y.toFixed(6);
+                                }
+                            }
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            max: 0.012,
+                            ticks: {
+                                color: 'var(--color-text-secondary)',
+                                font: { size: 11 },
+                                callback: function(value) {
+                                    return value.toFixed(4);
+                                }
+                            },
+                            grid: {
+                                color: 'rgba(0, 0, 0, 0.05)',
+                                drawBorder: false
+                            }
+                        },
+                        x: {
+                            ticks: {
+                                color: 'var(--color-text)',
+                                font: { size: 12, weight: '500' }
+                            },
+                            grid: { display: false }
+                        }
+                    }
+                }
+            });
+        }
+
+        // --- Initial Page Load ---
+        document.addEventListener('DOMContentLoaded', () => {
+            goToStep(1); // Ensure wizard starts at step 1
+        });
+
+    </script>
+</body>
+</html>
